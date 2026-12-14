@@ -82,7 +82,7 @@
     <a class="brand" href="#inicio" aria-label="CREAT início">CREAT<span>.</span></a>
     <button class="menu" aria-label="Abrir menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
     <nav>
-      <a href="#inicio">Início</a><a href="#sobre">Sobre nós</a><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#contactos">Contactos</a>
+      <a href="#inicio">Início</a><a href="#sobre">Sobre nós</a><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#contactos">Contactos</a><a href="acompanhar.html">Acompanhar pedido</a>
     </nav>
     <a class="nav-cta" href="#contactos">Fale connosco</a>
   </div>
@@ -202,18 +202,26 @@
     try {
       const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       const form = new FormData(pedidoForm);
+      // Código aleatório forte: só quem o guardar poderá consultar este pedido.
+      const randomBytes = new Uint8Array(24);
+      if (!window.crypto || !window.crypto.getRandomValues) {
+        throw new Error('Este navegador não permite gerar um código seguro.');
+      }
+      window.crypto.getRandomValues(randomBytes);
+      const trackingCode = 'CREAT-' + Array.from(randomBytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
       const payload = {
         nome: String(form.get('nome') || '').trim(),
         telefone: String(form.get('telefone') || '').trim(),
         email: String(form.get('email') || '').trim() || null,
         servico: String(form.get('servico') || '').trim(),
         descricao: String(form.get('descricao') || '').trim(),
-        data_evento: String(form.get('data_evento') || '') || null
+        data_evento: String(form.get('data_evento') || '') || null,
+        codigo_acompanhamento: trackingCode
       };
       const { error } = await client.from('pedidos').insert(payload);
       if (error) throw error;
       pedidoForm.reset();
-      message.textContent = 'Pedido enviado com sucesso! A equipa CREAT entrará em contacto.';
+      message.innerHTML = 'Pedido enviado com sucesso! Guarde este código para acompanhar o seu pedido:<br><strong style="display:inline-block;margin:10px 0;padding:10px 14px;border:1px solid var(--gold);overflow-wrap:anywhere">' + trackingCode + '</strong><br><a href="acompanhar.html" style="color:var(--gold2);text-decoration:underline">Acompanhar o meu pedido</a>. Guarde o código num lugar seguro.';
     } catch (error) {
       console.error(error);
       message.textContent = 'Não foi possível enviar o pedido. Verifique a ligação e tente novamente.';
