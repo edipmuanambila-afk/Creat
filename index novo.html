@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CREAT — produção de vídeos, edição de fotografias e cobertura de casamentos e eventos.">
+  <title>CREAT | Comunicação e Produção Criativa</title>
+  <style>
+    :root{--bg:#090909;--panel:#121212;--gold:#d8ad55;--gold2:#f2d18a;--white:#f7f5f0;--muted:#b8b4aa}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1160px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(216,173,85,.18)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-size:1.65rem;font-weight:900;letter-spacing:.16em;color:var(--gold2)}
+    .brand span{color:white}
+    nav{display:flex;gap:28px;align-items:center;font-size:.9rem;color:#e7e2d8}
+    nav a:hover{color:var(--gold2)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border:1px solid var(--gold);color:var(--gold2);border-radius:3px;font-weight:700;letter-spacing:.04em;transition:.2s}
+    .nav-cta:hover,.btn:hover{background:var(--gold);color:#111}
+    .menu{display:none;background:none;border:1px solid #5b4828;color:white;padding:8px 12px;font-size:1.2rem}
+    .hero{min-height:690px;display:grid;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 40%,rgba(172,124,42,.17),transparent 42%),linear-gradient(110deg,#080808 45%,#17130c)}
+    .hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(216,173,85,.16);border-radius:50%;right:-130px;top:80px;box-shadow:0 0 0 35px rgba(216,173,85,.025),0 0 0 80px rgba(216,173,85,.02)}
+    .hero-content{position:relative;z-index:1;max-width:700px;padding:90px 0}
+    .eyebrow{color:var(--gold2);text-transform:uppercase;letter-spacing:.24em;font-size:.75rem;font-weight:700}
+    h1{font-size:clamp(3rem,8vw,6.2rem);line-height:.98;letter-spacing:-.055em;margin:20px 0}
+    h1 em{font-style:normal;color:var(--gold2)}
+    .hero p{max-width:560px;color:#c9c4b9;font-size:1.12rem;margin:0 0 32px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn.fill{background:var(--gold);color:#111}
+    .hero-note{margin-top:56px;color:#8e887d;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase}
+    section{padding:96px 0}
+    .section-head{max-width:680px;margin-bottom:42px}
+    .section-head h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;margin:12px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+    .about-art{min-height:380px;border:1px solid rgba(216,173,85,.35);background:linear-gradient(145deg,#1c1a16,#090909 70%);display:grid;place-items:center;position:relative;padding:28px}
+    .about-art:before{content:"";position:absolute;inset:18px;border:1px solid rgba(216,173,85,.16)}
+    .about-art strong{font-size:clamp(3rem,7vw,5.5rem);letter-spacing:.18em;color:var(--gold2);z-index:1}
+    .about-copy p{color:var(--muted)}
+    .services{background:#0e0e0e}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{padding:30px;background:var(--panel);border:1px solid #29251d;min-height:235px}
+    .num{color:var(--gold);font-size:.8rem;letter-spacing:.16em}
+    .card h3{font-size:1.35rem;margin:22px 0 10px}
+    .card p{color:var(--muted);font-size:.95rem;margin:0}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .portfolio-item{min-height:250px;padding:24px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(145deg,#292319,#111 65%);border:1px solid #3a3020;position:relative;overflow:hidden}
+    .portfolio-item:before{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(242,209,138,.25);border-radius:50%;right:-50px;top:-55px}
+    .portfolio-item small{color:var(--gold2);text-transform:uppercase;letter-spacing:.14em}
+    .portfolio-item h3{margin:8px 0 0;font-size:1.35rem}
+    .portfolio-note{color:#8f897f;font-size:.85rem;margin-top:18px}
+    .contact{background:linear-gradient(120deg,#17130c,#090909 65%)}
+    .contact-box{display:flex;justify-content:space-between;align-items:center;gap:30px;border:1px solid rgba(216,173,85,.35);padding:42px}
+    .contact-box h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:10px 0}
+    .contact-box p{color:var(--muted);margin:0}
+    footer{padding:28px 0;border-top:1px solid #27231b;color:#8f897f;font-size:.85rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:760px){
+      .menu{display:block} nav{display:none;position:absolute;top:76px;left:0;right:0;background:#0c0c0c;padding:22px 4%;flex-direction:column;align-items:flex-start;border-bottom:1px solid #392e1b}
+      nav.open{display:flex}.nav-cta{display:none}.hero{min-height:600px}.about-grid{grid-template-columns:1fr;gap:28px}
+      .cards,.portfolio-grid{grid-template-columns:1fr}.contact-box{align-items:flex-start;flex-direction:column;padding:28px}
+      section{padding:72px 0}
+    }
+  
+    .request-section{background:#101010}
+    .request-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#151515;border:1px solid #30291d;padding:28px}
+    .request-form label{display:block;color:#e9e2d5;font-size:.9rem;margin-bottom:7px}
+    .request-form input,.request-form select,.request-form textarea{width:100%;padding:13px;background:#090909;border:1px solid #403725;color:#fff;border-radius:3px;font:inherit}
+    .request-form textarea{min-height:120px;resize:vertical}
+    .request-form .full{grid-column:1/-1}
+    .request-form button{padding:14px 20px;background:var(--gold);border:1px solid var(--gold);color:#111;font-weight:800;cursor:pointer;border-radius:3px}
+    .form-message{grid-column:1/-1;margin:0;color:var(--gold2)}
+    @media(max-width:700px){.request-form{grid-template-columns:1fr;padding:20px}.request-form .full{grid-column:auto}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="CREAT início">CREAT<span>.</span></a>
+    <button class="menu" aria-label="Abrir menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+    <nav>
+      <a href="#inicio">Início</a><a href="#sobre">Sobre nós</a><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#contactos">Contactos</a>
+    </nav>
+    <a class="nav-cta" href="#contactos">Fale connosco</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="eyebrow">Comunicação · Criatividade · Imagem</div>
+        <h1>IDEIAS QUE<br><em>GANHAM VIDA.</em></h1>
+        <p>Transformamos momentos, histórias e ideias em imagens que comunicam. Produção de vídeos, edição de fotografias e cobertura de eventos com criatividade e atenção aos detalhes.</p>
+        <div class="actions">
+          <a class="btn fill" href="#portfolio">Ver trabalhos</a>
+          <a class="btn" href="#pedido">Solicitar orçamento</a>
+        </div>
+        <div class="hero-note">Criar · Contar · Inspirar</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap about-grid">
+      <div class="about-art"><strong>CREAT</strong></div>
+      <div class="about-copy">
+        <div class="eyebrow">Quem somos</div>
+        <h2>Mais do que imagens, criamos experiências.</h2>
+        <p>A CREAT é uma marca criativa dedicada à comunicação visual e à produção de conteúdos. Acreditamos que cada projecto tem uma história e merece ser apresentado com qualidade, sensibilidade e profissionalismo.</p>
+        <p>Trabalhamos para registar momentos importantes, valorizar marcas e transformar ideias em conteúdos visuais memoráveis.</p>
+        <a class="btn" href="#servicos">Conheça os serviços</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">O que fazemos</div>
+        <h2>Serviços pensados para contar a sua história.</h2>
+        <p>Da captação à edição, cuidamos de cada detalhe para entregar conteúdos visuais com identidade.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="num">01 / VÍDEO</div><h3>Produção de vídeos</h3><p>Captação e edição de vídeos para eventos, marcas, projectos e conteúdos digitais.</p></article>
+        <article class="card"><div class="num">02 / FOTOGRAFIA</div><h3>Edição de fotografias</h3><p>Tratamento e edição de imagem para valorizar cada fotografia sem perder a naturalidade.</p></article>
+        <article class="card"><div class="num">03 / EVENTOS</div><h3>Cobertura de casamentos</h3><p>Registo de cerimónias e celebrações, preservando os momentos que merecem ser recordados.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Portfólio</div>
+        <h2>O nosso trabalho fala por nós.</h2>
+        <p>Esta área está preparada para receber fotografias e vídeos reais dos projectos da CREAT.</p>
+      </div>
+      <div class="portfolio-grid">
+        <div class="portfolio-item"><small>Categoria 01</small><h3>Produção de vídeo</h3></div>
+        <div class="portfolio-item"><small>Categoria 02</small><h3>Fotografia & edição</h3></div>
+        <div class="portfolio-item"><small>Categoria 03</small><h3>Casamentos & eventos</h3></div>
+      </div>
+      <div class="portfolio-note">Nota: substituir estes espaços pelas imagens e vídeos dos trabalhos realizados pela CREAT antes de publicar o site.</div>
+    </div>
+  </section>
+
+
+  <section class="request-section" id="pedido">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Pedido de serviço</div>
+        <h2>Conte-nos o que precisa.</h2>
+        <p>Preencha o formulário. O seu pedido será enviado à equipa CREAT para acompanhamento.</p>
+      </div>
+      <form class="request-form" id="pedidoForm">
+        <div><label for="nome">Nome completo *</label><input id="nome" name="nome" required maxlength="120"></div>
+        <div><label for="telefone">Telefone / WhatsApp *</label><input id="telefone" name="telefone" required maxlength="40" placeholder="Ex.: 258 8X XXX XXXX"></div>
+        <div><label for="email">Email (opcional)</label><input id="email" name="email" type="email" maxlength="160"></div>
+        <div><label for="servico">Serviço pretendido *</label><select id="servico" name="servico" required><option value="">Selecione um serviço</option><option>Produção de vídeos</option><option>Edição de fotografias</option><option>Cobertura de casamentos</option><option>Cobertura de eventos</option><option>Outro</option></select></div>
+        <div class="full"><label for="descricao">Descreva o que pretende *</label><textarea id="descricao" name="descricao" required maxlength="3000" placeholder="Conte-nos os detalhes do seu projecto..."></textarea></div>
+        <div><label for="data_evento">Data do evento (se aplicável)</label><input id="data_evento" name="data_evento" type="date"></div>
+        <div class="full"><button type="submit" id="pedidoSubmit">Enviar pedido</button></div>
+        <p class="form-message" id="pedidoMessage" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="contact" id="contactos">
+    <div class="wrap contact-box">
+      <div>
+        <div class="eyebrow">Vamos conversar?</div>
+        <h2>Tem um projecto em mente?</h2>
+        <p>Entre em contacto com a CREAT e fale-nos da sua ideia.</p>
+      </div>
+      <a class="btn fill" href="https://wa.me/258879022201?text=Olá%2C%20CREAT%21%20Gostaria%20de%20solicitar%20um%20orçamento." target="_blank" rel="noopener noreferrer">Enviar mensagem</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner"><span>© <span id="year"></span> CREAT. Todos os direitos reservados.</span><span>Criar · Contar · Inspirar</span></div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  // Configuração pública do Supabase: usar apenas a chave publishable/anon, nunca service_role.
+  const SUPABASE_URL = 'https://owtqibmjpsqhpwmjnqqc.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_TyZxgCngH3maWPuKJuThFQ_Egnu6ZNG';
+  const pedidoForm = document.getElementById('pedidoForm');
+  pedidoForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const message = document.getElementById('pedidoMessage');
+    const button = document.getElementById('pedidoSubmit');
+    if (SUPABASE_ANON_KEY.startsWith('COLOCA_AQUI')) {
+      message.textContent = 'A ligação à base de dados ainda precisa de ser configurada.';
+      return;
+    }
+    button.disabled = true; button.textContent = 'A enviar...'; message.textContent = '';
+    try {
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const form = new FormData(pedidoForm);
+      // Código aleatório forte para permitir a consulta segura do pedido.
+      const bytes = new Uint8Array(12);
+      crypto.getRandomValues(bytes);
+      const codigo = 'CREAT-' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+      const payload = {
+        nome: String(form.get('nome') || '').trim(),
+        telefone: String(form.get('telefone') || '').trim(),
+        email: String(form.get('email') || '').trim() || null,
+        servico: String(form.get('servico') || '').trim(),
+        descricao: String(form.get('descricao') || '').trim(),
+        data_evento: String(form.get('data_evento') || '') || null,
+        codigo_acompanhamento: codigo
+      };
+      const { error } = await client.from('pedidos').insert(payload);
+      if (error) throw error;
+      pedidoForm.reset();
+      message.textContent = 'Pedido enviado com sucesso! Guarde o seu código de acompanhamento: ' + codigo + ' — ';
+      const link = document.createElement('a');
+      link.href = 'acompanhar.html';
+      link.textContent = 'Acompanhar pedido';
+      link.style.color = 'var(--gold2)';
+      link.style.textDecoration = 'underline';
+      message.appendChild(link);
+    } catch (error) {
+      console.error(error);
+      message.textContent = 'Não foi possível enviar o pedido. Verifique a ligação e tente novamente.';
+    } finally { button.disabled = false; button.textContent = 'Enviar pedido'; }
+  });
+  document.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => document.querySelector('nav').classList.remove('open')));
+</script>
+</body>
+</html>
