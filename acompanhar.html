@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acompanhe o estado do seu pedido na CREAT.">
+  <title>Acompanhar pedido | CREAT</title>
+  <style>
+    :root{--gold:#d4af37;--bg:#090909;--panel:#151515;--muted:#aaa;--line:#303030}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:#f5f5f5;font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column}
+    header{padding:22px 7%;border-bottom:1px solid var(--line)}.brand{font-size:25px;font-weight:800;letter-spacing:4px;color:var(--gold);text-decoration:none}
+    main{width:min(92%,620px);margin:55px auto;flex:1}.eyebrow{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:bold}h1{font-size:clamp(28px,5vw,40px);margin:12px 0}p{color:var(--muted);line-height:1.6}
+    .panel{margin-top:28px;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 15px 45px #0008}
+    label{display:block;margin-bottom:9px;font-weight:bold}input{width:100%;padding:15px;border-radius:8px;border:1px solid #555;background:#090909;color:white;font-size:16px;outline:none}input:focus{border-color:var(--gold)}
+    button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:8px;background:var(--gold);color:#111;font-weight:800;font-size:16px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
+    #message{margin-top:18px}.error{color:#ff8e8e}.success{color:#9fe0a8}.result{display:none;margin-top:24px;padding:22px;border:1px solid var(--gold);border-radius:12px;background:#101010}.result h2{margin:0 0 18px;color:var(--gold);font-size:20px}.detail{padding:12px 0;border-bottom:1px solid var(--line)}.detail:last-child{border:0}.detail span{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}.detail strong{overflow-wrap:anywhere}
+    .hint{font-size:13px;margin-top:12px}footer{text-align:center;padding:22px;color:#777;border-top:1px solid var(--line);font-size:13px}a{color:var(--gold)}
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="./">CREAT</a></header>
+  <main>
+    <div class="eyebrow">Área do cliente</div>
+    <h1>Acompanhe o seu pedido</h1>
+    <p>Introduza o código de acompanhamento que recebeu quando enviou o seu pedido. Só esse código permite consultar o respetivo estado.</p>
+    <section class="panel">
+      <form id="trackForm">
+        <label for="code">Código de acompanhamento</label>
+        <input id="code" name="code" type="text" autocomplete="off" placeholder="Introduza o seu código" required maxlength="120">
+        <button id="submitBtn" type="submit">Consultar pedido</button>
+      </form>
+      <p class="hint">Se ainda não recebeu um código, contacte a equipa CREAT.</p>
+      <div id="message" role="status" aria-live="polite"></div>
+      <section id="result" class="result" aria-live="polite">
+        <h2>Detalhes do pedido</h2>
+        <div class="detail"><span>Serviço</span><strong id="service">—</strong></div>
+        <div class="detail"><span>Data do evento</span><strong id="eventDate">—</strong></div>
+        <div class="detail"><span>Estado atual</span><strong id="status">—</strong></div>
+        <div class="detail"><span>Pedido criado em</span><strong id="createdAt">—</strong></div>
+      </section>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> CREAT. Todos os direitos reservados.</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Configuração pública do projeto Supabase CREAT.
+    const SUPABASE_URL = 'https://owtqibmjpsqhpwmjnqqc.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_TyZxgCngH3maWPuKJuThFQ_Egnu6ZNG';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const form = document.getElementById('trackForm');
+    const input = document.getElementById('code');
+    const button = document.getElementById('submitBtn');
+    const message = document.getElementById('message');
+    const result = document.getElementById('result');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = type || '';
+    }
+    function formatDate(value, includeTime) {
+      if (!value) return 'Não indicada';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return String(value);
+      return new Intl.DateTimeFormat('pt-PT', includeTime ? {dateStyle:'medium',timeStyle:'short'} : {dateStyle:'long'}).format(date);
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const code = input.value.trim();
+      result.style.display = 'none';
+      if (!code) { showMessage('Introduza o código de acompanhamento.', 'error'); return; }
+      button.disabled = true;
+      button.textContent = 'A consultar…';
+      showMessage('A consultar o seu pedido…', '');
+      try {
+        const { data, error } = await db.rpc('consultar_pedido', { codigo: code });
+        if (error) throw error;
+        const pedido = Array.isArray(data) ? data[0] : data;
+        if (!pedido) {
+          showMessage('Não encontrámos um pedido com esse código. Confirme o código e tente novamente.', 'error');
+          return;
+        }
+        document.getElementById('service').textContent = pedido.servico || 'Não indicado';
+        document.getElementById('eventDate').textContent = formatDate(pedido.data_evento, false);
+        document.getElementById('status').textContent = pedido.estado || 'Em atualização';
+        document.getElementById('createdAt').textContent = formatDate(pedido.criado_em, true);
+        result.style.display = 'block';
+        showMessage('Pedido encontrado.', 'success');
+      } catch (err) {
+        console.error(err);
+        showMessage('Não foi possível consultar neste momento. Tente novamente mais tarde ou contacte a CREAT.', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Consultar pedido';
+      }
+    });
+  </script>
+</body>
+</html>
